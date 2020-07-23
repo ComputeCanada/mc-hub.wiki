@@ -292,14 +292,14 @@ sudo systemctl enable docker
 
 3. Run the Docker image of MC-UI.
     
-    Run [fredericfc/magic_castle-ui:v3.0.2](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui) or another version.
+    Run [fredericfc/magic_castle-ui:latest](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui) or with the specific version tag (e.g. `v3.0.3`).
 
     ````
     sudo docker run -p 5000:5000 \
         --restart always \
         --mount "type=bind,source=$(pwd)/clusters_backup,target=/home/mcu/clusters" \
         --mount "type=bind,source=$(pwd)/clouds.yaml,target=/home/mcu/.config/openstack/clouds.yaml" \
-        fredericfc/magic_castle-ui:v3.0.2
+        fredericfc/magic_castle-ui:latest
     ````
     The `--restart always` option will restart automatically the container, including when the host system reboots.
 
