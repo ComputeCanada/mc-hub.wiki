@@ -284,6 +284,19 @@ sudo systemctl enable docker
     vim clouds.yaml
     # Paste your clouds.yaml file content
     ````
+    Create the `configuration.json` file.
+    ````bash
+    vim configuration.json
+    ````
+    Add the administrators' `eduPersonPrincipalName` attribute to the `admins` list in the configuration file. This will allow the administrators to view and modify the other users' clusters.
+    ````
+    {
+        "admins": [
+            "example1@computecanada.ca",
+            "example2@computecanada.ca"
+        ]
+    }
+    ````
     Create a directory named `clusters_backup` and give it the proper permissions. This is required for the bind mount to work properly.
     ````bash
     mkdir clusters_backup
@@ -292,14 +305,17 @@ sudo systemctl enable docker
 
 3. Run the Docker image of MC-UI.
     
-    Run [fredericfc/magic_castle-ui:v3.0.3](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui).
+    Run [fredericfc/magic_castle-ui:v4.0.0](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui).
 
     ````
     sudo docker run -p 5000:5000 \
         --restart always \
+        --env AUTH_TYPE=SAML \
+        --mount "type=volume,source=database,target=/home/mcu/database" \
         --mount "type=bind,source=$(pwd)/clusters_backup,target=/home/mcu/clusters" \
+        --mount "type=bind,source=$(pwd)/configuration.json,target=/home/mcu/configuration.json" \
         --mount "type=bind,source=$(pwd)/clouds.yaml,target=/home/mcu/.config/openstack/clouds.yaml" \
-        fredericfc/magic_castle-ui:v3.0.3
+        fredericfc/magic_castle-ui:v4.0.0
     ````
     The `--restart always` option will restart automatically the container, including when the host system reboots.
 
