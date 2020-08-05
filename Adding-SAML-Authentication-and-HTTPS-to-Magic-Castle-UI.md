@@ -284,18 +284,17 @@ sudo systemctl enable docker
     vim clouds.yaml
     # Paste your clouds.yaml file content
     ````
-    Create the `configuration.json` file.
+    If you are using Google Cloud as a DNS provider, do the following steps.
+
+    1. Create a service account that has permissions to manage the DNS settings (if you don't already have one). The account should have the _DNS Administrator_ role.
+    2. Create a new keypair and download it, in JSON format.
+    3. Copy the JSON key file to the root of the repository in a file named `gcloud-key.json`.
+    ```
+    vim gcloud-key.json
+    ```
+    Create the `configuration.json` file and set the proper configuration. Read the section on the [JSON Configuration](https://github.com/ComputeCanada/magic_castle-ui/blob/master/docs/configuration.md) for more information.
     ````bash
     vim configuration.json
-    ````
-    Add the administrators' `eduPersonPrincipalName` attribute to the `admins` list in the configuration file. This will allow the administrators to view and modify the other users' clusters.
-    ````
-    {
-        "admins": [
-            "example1@computecanada.ca",
-            "example2@computecanada.ca"
-        ]
-    }
     ````
     Create a directory named `clusters_backup` and give it the proper permissions. This is required for the bind mount to work properly.
     ````bash
@@ -305,17 +304,19 @@ sudo systemctl enable docker
 
 3. Run the Docker image of MC-UI.
     
-    Run [fredericfc/magic_castle-ui:v4.0.0](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui).
+    Run [fredericfc/magic_castle-ui](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui). Change `v5.0.1` for the latest version of Magic Castle UI in the following command.
+
+    If you are not using the Google Cloud DNS provider, remove the line `--mount "type=bind,source=$(pwd)/gcloud-key.json,target=/home/mcu/credentials/gcloud-key.json" \`.
 
     ````
     sudo docker run -p 5000:5000 \
-        --restart always \
-        --env AUTH_TYPE=SAML \
-        --mount "type=volume,source=database,target=/home/mcu/database" \
-        --mount "type=bind,source=$(pwd)/clusters_backup,target=/home/mcu/clusters" \
-        --mount "type=bind,source=$(pwd)/configuration.json,target=/home/mcu/configuration.json" \
-        --mount "type=bind,source=$(pwd)/clouds.yaml,target=/home/mcu/.config/openstack/clouds.yaml" \
-        fredericfc/magic_castle-ui:v4.0.0
+      --restart always \
+      --mount "type=volume,source=database,target=/home/mcu/database" \
+      --mount "type=bind,source=$(pwd)/gcloud-key.json,target=/home/mcu/credentials/gcloud-key.json" \
+      --mount "type=bind,source=$(pwd)/clouds.yaml,target=/home/mcu/.config/openstack/clouds.yaml" \
+      --mount "type=bind,source=$(pwd)/clusters_backup,target=/home/mcu/clusters" \
+      --mount "type=bind,source=$(pwd)/configuration.json,target=/home/mcu/configuration.json" \
+        fredericfc/magic_castle-ui:v5.0.1
     ````
     The `--restart always` option will restart automatically the container, including when the host system reboots.
 
