@@ -1,4 +1,4 @@
-This guide discusses how you can restrict access to the MC-UI web application by using an authentication server running on CentOS 7. To do so, we will be using an [Apache server](https://httpd.apache.org/) with [Shibboleth Service Provider V3](https://wiki.shibboleth.net/confluence/display/SP3/). It also goes through the installation and automatic renewal of SSL certificates for HTTPS using [Certbot](https://certbot.eff.org/). 
+This guide discusses how you can restrict access to the MC Hub web application by using an authentication server running on CentOS 7. To do so, we will be using an [Apache server](https://httpd.apache.org/) with [Shibboleth Service Provider V3](https://wiki.shibboleth.net/confluence/display/SP3/). It also goes through the installation and automatic renewal of SSL certificates for HTTPS using [Certbot](https://certbot.eff.org/). 
 
 ## Useful definitions
 
@@ -22,7 +22,7 @@ If your are creating a new, unregistered Service Provider, you need to follow th
 2. Create a unique Service Provider Entity ID. A good way to create a unique ID is to use the hostname you will be using to host your app, for example `mcui.calculquebec.cloud`.
 3. Ask for the location of the IdP's SAML metadata file. This will be used when creating the `shibboleth2.xml` configuration file.
 4. Tell the administrator the SAML attributes you need from every user connecting to your Service Provider (e.g. First Name, Last Name, Email, Organization Roles). These will be used later when creating `attribute-map.xml`.
-5. When the setup of your MC-UI server is done, you will need to send the link to your own metadata file location to the IdP administrator in order to register your service provider. The metadata file url should look like `http://<sp-hostname>/Shibboleth.sso/Metadata`.
+5. When the setup of your MC Hub server is done, you will need to send the link to your own metadata file location to the IdP administrator in order to register your service provider. The metadata file url should look like `http://<sp-hostname>/Shibboleth.sso/Metadata`.
 
 ## 2. Install the dependencies
 
@@ -81,7 +81,7 @@ If your are creating a new, unregistered Service Provider, you need to follow th
     ````
     sudo yum install -y httpd.x86_64 mod_ssl shibboleth.x86_64 docker-ce docker-ce-cli containerd.io
     ````
-    This will install the Apache server, Shibboleth Service Provider, for SSO authentication and Docker, in order to run the MC-UI web application
+    This will install the Apache server, Shibboleth Service Provider, for SSO authentication and Docker, in order to run the MC Hub web application
 
 ## 3. Configure Shibboleth Service Provider
 
@@ -264,7 +264,7 @@ sudo systemctl enable shibd
 sudo systemctl enable docker
 ````
 
-## 6. Configure the Magic Castle UI container
+## 6. Configure the MC Hub container
 
 1.  Start the Docker service.
 
@@ -272,7 +272,7 @@ sudo systemctl enable docker
     sudo systemctl start docker
     ````
 
-2.  Prepare Magic Castle UI's working directory.
+2.  Prepare MC Hub's working directory.
 
     Create a new directory. You can name it whatever you want. This directory can be located anywhere. In this case, it is `~/mcui`.
     ````bash
@@ -292,7 +292,7 @@ sudo systemctl enable docker
     ```
     vim gcloud-key.json
     ```
-    Create the `configuration.json` file and set the proper configuration. Read the section on the [JSON Configuration](https://github.com/ComputeCanada/magic_castle-ui/blob/master/docs/configuration.md) for more information.
+    Create the `configuration.json` file and set the proper configuration. Read the section on the [JSON Configuration](https://github.com/ComputeCanada/mc-hub/blob/master/docs/configuration.md) for more information.
     ````bash
     vim configuration.json
     ````
@@ -302,9 +302,9 @@ sudo systemctl enable docker
     sudo chmod -R 777 clusters_backup
     ````
 
-3. Run the Docker image of MC-UI.
+3. Run the Docker image of MC Hub.
     
-    Run [fredericfc/magic_castle-ui](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui). Change `v5.0.1` for the latest version of Magic Castle UI in the following command.
+    Run [fredericfc/magic_castle-ui](https://hub.docker.com/repository/docker/fredericfc/magic_castle-ui). Change `v5.0.1` for the latest version of MC Hub in the following command.
 
     If you are not using the Google Cloud DNS provider, remove the line `--mount "type=bind,source=$(pwd)/gcloud-key.json,target=/home/mcu/credentials/gcloud-key.json" \`.
 
@@ -324,7 +324,7 @@ sudo systemctl enable docker
 
 ## 7. Run the Apache server
 
-After doing this setup, you can start the `shibd` daemon and `httpd` daemon. Then, you will be able to connect to MC-UI with SAML authentication.
+After doing this setup, you can start the `shibd` daemon and `httpd` daemon. Then, you will be able to connect to MC Hub with SAML authentication.
 
 You can also simply `sudo reboot` and the daemons and container will be launched automatically.
 
