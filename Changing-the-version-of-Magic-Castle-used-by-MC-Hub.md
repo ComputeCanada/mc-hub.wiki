@@ -41,7 +41,21 @@ To this:
 "source": "git::https://github.com/ComputeCanada/magic_castle.git//dns/cloudflare?ref=10.1",
 ````
 
-### 2.2 Changing the structure of the Magic Castle configuration (optional)
+### 2.2 Updating the Terraform required version
+
+If the version of Terraform required to run MC changed, do the following. Still in the file `app/models/constants.py`, change the line containing the Terraform required version.
+
+For example, change the following line:
+````python
+TERRAFORM_REQUIRED_VERSION = ">= 0.13.0"
+````
+
+To this:
+````python
+TERRAFORM_REQUIRED_VERSION = ">= 0.14.5"
+````
+
+### 2.3 Changing the structure of the Magic Castle configuration (optional)
 
 If you need to change the schema of a Magic Castle configuration, which contains a subset of the variables in the `main.tf` file, read this section. If the structure of `main.tf` did not change, you can skip this section.
 
@@ -74,7 +88,7 @@ Then, go to `frontend/src/components/cluster/ClusterEditor.vue` and add an input
 </v-list-item>
 ````
 
-### 2.3 Last changes
+### 2.4 Last changes
 
 Update the CHANGELOG:
 
