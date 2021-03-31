@@ -1,3 +1,8 @@
+Requirements:
+- terraform installed and available in PATH
+- clouds.yaml and OS_CLOUD configured
+- cloudflare API environment variables configured
+
 If you want to run tests and the server locally without Docker:
 1. git clone the repo : `git clone https://www.github.com/ComputeCanada/mc-hub.git`
 2. Create a virtual environment : `python3 -m venv venv`
