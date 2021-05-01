@@ -30,17 +30,6 @@ To this:
 MAGIC_CASTLE_VERSION_TAG = "10.1"
 ````
 
-Then, modify the references to MC version number in the unit tests. Hardcoded references should be found only in `app/tests/unit/cloud/test_dns_manager.py`. Find the function named `test_get_magic_castle_configuration_with_dns_provider` and change the two lines containing:
-
-````
-"source": "git::https://github.com/ComputeCanada/magic_castle.git//dns/cloudflare?ref=10.0",
-````
-
-To this:
-````
-"source": "git::https://github.com/ComputeCanada/magic_castle.git//dns/cloudflare?ref=10.1",
-````
-
 ### 2.2 Updating the Terraform required version
 
 If the version of Terraform required to run MC changed, do the following. Still in the file `app/models/constants.py`, change the line containing the Terraform required version.
