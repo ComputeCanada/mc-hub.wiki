@@ -30,8 +30,13 @@ cd mc-hub
 ln -s frontend/dist dist
 cd -
 ```
-9. Run the tests
+9. Run the backend tests
 ``` 
 python -m pytest 
 python -m pytest --build-live-cluster
+```
+10. Run the frontend tests
+```
+cd mc-hub/frontend
+npm run test:unit
 ```
