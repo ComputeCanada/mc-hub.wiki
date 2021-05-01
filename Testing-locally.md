@@ -9,7 +9,7 @@ If you want to run tests and the server locally without Docker:
 3. Source the environment: `source venv/bin/activate`
 4. Install the Python dependencies: `pip install -r mc-hub/app/requirements.txt`
 5. Create a `configuration.json` that fits the requirements details in MC-Hub documentation
-6. Create the folder hierarchy: `mkdir -p clusters database/migrations`
+6. Create the folder hierarchy: `mkdir -p clusters database`
 7. Configure the following environment variables:
 ```
 export MCH_CONFIGURATION_FILE_PATH=$PWD
